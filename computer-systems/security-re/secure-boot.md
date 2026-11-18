@@ -69,6 +69,8 @@ PX4 官方文档明确把 secure boot 限定在支持且按对应 build variant 
 
 Secure boot 保护“执行被授权的镜像”，内存安全保护“镜像运行时如何处理对象”，威胁模型定义“授权者和攻击者是谁”。三者互补：已签名的解析器仍可能有漏洞，健壮固件若可被旧脆弱版本替换也仍有风险。
 
+[Nintendo Switch 1 BootROM 漏洞案例](./switch1-bootrom-case-study.md)展示了这个边界：Tegra RCM 的问题没有破解签名算法，而是在恢复命令完成认证前，通过错误的 USB 响应长度破坏可信验证代码本身。
+
 ## 官方资料
 
 - [PX4 Bootloader Secure Boot](https://docs.px4.io/main/en/advanced_config/bootloader_secure_boot)

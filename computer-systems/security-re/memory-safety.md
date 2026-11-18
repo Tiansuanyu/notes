@@ -29,6 +29,8 @@ order: 50
 
 直接检查 `o + l <= N` 可能先在固定宽度整数中溢出。更稳妥的实现用 checked addition 或先验证 `o <= N` 再比较 `l <= N - o`。同一长度还要在 allocation、copy 和 element count 换算中保持一致，避免“按字节验证、按元素使用”的单位错误。
 
+[Nintendo Switch 1 BootROM 漏洞案例](./switch1-bootrom-case-study.md)给出另一种长度语义错误：USB host 声明的最大响应长度既不是源对象实际大小，也不是目标 DMA 缓冲区容量；把三者混用会同时造成越界读和越界写。
+
 ## 3. C/C++ 的能力与责任
 
 C/C++ 可以精确控制布局、MMIO、ABI 和零拷贝，但裸指针本身通常不携带长度、所有权和生命周期。安全性依赖接口契约、容器、RAII、span、严格转换和测试工具。编译器会假定程序没有未定义行为；一处 signed overflow、越界或 invalid lifetime 可能使优化后的表现偏离源码直觉。

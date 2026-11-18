@@ -16,6 +16,7 @@ flowchart TB
     T --> M[内存与解析安全]
     M --> V[Fuzz 与 Sanitizer]
     V --> S[签名更新与可信启动]
+    S --> C[BootROM 漏洞综合案例]
 ```
 
 ## 知识边界与现状
@@ -39,6 +40,7 @@ flowchart TB
 5. [内存安全](./memory-safety.md) 与 [安全的二进制解析](./safe-binary-parsing.md)：理解缺陷类型和防御式解析。
 6. [Fuzzing 与 Sanitizer](./fuzzing-and-sanitizers.md)：用自动生成输入和运行时检查检验实现。
 7. [密码学与 DRM 的边界](./cryptography-and-drm.md) 与 [Secure Boot](./secure-boot.md)：把算法、密钥、策略和启动链连接起来。
+8. [Nintendo Switch 1 BootROM 漏洞案例](./switch1-bootrom-case-study.md)：综合 USB 协议、内存破坏、可信启动、ARM SoC 和 Linux 启动链。
 
 ## 贯穿案例与规范
 
@@ -46,6 +48,7 @@ flowchart TB
 - **LLVM Sanitizer 与 libFuzzer**：用于说明动态错误检测和覆盖引导测试的能力边界，不把一次无崩溃运行当作安全证明。
 - **Lichii 与 Hookshot**：分别用公开模拟器和静态重编译器说明 guest 输入如何跨越内存、SVC、IPC 与 host runtime 边界。实现不完整、目标化覆盖和已确认缺陷必须分开表述。
 - **PX4 Secure Boot**：只依据明确支持 secure-boot 的 board/build 变体解释签名固件链；不把某一飞控板的能力外推到全部 PX4 设备。
+- **Fusée Gelée / ShofEL2**：用公开逆向报告和固定提交源码解释验证前的 USB 长度错误怎样破坏 BootROM 信任根，以及早期代码执行为何还不等于完成 Linux 移植；不提供实机利用步骤。
 
 ## 证据与实践边界
 

@@ -20,6 +20,8 @@ order: 30
 
 静态分析覆盖潜在路径但容易产生不确定性；动态调试给出具体状态却只覆盖执行过的路径。二者应互相约束。
 
+[Nintendo Switch 1 BootROM 漏洞案例](./switch1-bootrom-case-study.md)演示了这种证据分层：BootROM 伪代码来自二进制逆向，内存布局支持可利用性分析，而 ShofEL2、coreboot、U-Boot 和 Linux 的职责则由固定提交的公开源码核对。
+
 ## 2. 从装载语义到控制流
 
 可靠的静态分析通常按层推进：
@@ -79,4 +81,3 @@ flowchart TB
 - [LLVM libFuzzer](https://llvm.org/docs/LibFuzzer.html)
 - [Hookshot 固定版本设计文档](https://github.com/NotRexed/Hookshot/blob/ba005ca4fa179ccd2140f06f9308d0ff63894ff6/docs/design.md)
 - [Lichii 固定版本 HLE 源码](https://github.com/zortos293/Lichii/tree/9441129819edfee62e65ff6030749e80f420ba1e/src/core/hle)
-

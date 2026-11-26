@@ -25,7 +25,7 @@ flowchart TB
 | --- | --- | --- |
 | 源码怎样成为对象和可执行文件 | [编译流水线](../compilers/compilation-pipeline.md) | 从不可信二进制的结构、边界检查与证据可信度继续 |
 | ISA、ABI 与函数调用 | [程序如何真正运行](../foundations/how-programs-run.md) 及现有编译器笔记 | 解释反汇编、栈回溯和调用边界所依赖的约定；规划中的独立基础页不作为当前链接 |
-| CFG、数据流与机器码提升 | [CS323 控制流与数据流](../compilers/middle-end/control-flow-and-data-flow.md)、[Binary Lifting](../compilers/binary-lifting.md) | 不重复课程与算法推导，讨论分析结果何时只能算推断 |
+| CFG、数据流与机器码提升 | [Binary Lifting](../compilers/binary-lifting.md) | 从机器码恢复控制流和语义，并讨论分析结果何时只能算推断 |
 | Guest 地址与系统调用 | [虚拟内存](../operating-systems/virtual-memory.md)、[SVC 与 IPC](../operating-systems/system-calls-and-ipc.md) | 抽象为范围、权限、对象能力和生命周期检查 |
 | ELF/PE 与 DWARF | 本专题 | 从磁盘字节到加载映像、符号、类型和位置描述 |
 | 威胁模型、内存安全、解析器验证 | 本专题 | 建立“验证、认证、授权”和“事实、风险、验证”的边界 |
